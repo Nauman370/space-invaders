@@ -8,7 +8,7 @@ screen_height=600
 screen=pygame.display.set_mode((screen_width,screen_height))
 
 pygame.display.set_caption("Space Invaders")
-
+bg_image=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders").convert()
 score_val=0
 score_X=5
 score_Y=5
@@ -21,4 +21,66 @@ def show_score(x,y):
     pygame.screen.blit(user_score,(x,y))
 def game_over():
     game_ended=("Game Over"+str(game_over_font),True,(255,0,0))
-    pygame.screen.blit(game_ended,(100,100))
+    screen.blit(game_ended,(100,100))
+
+player_X=370
+player_y=540
+player_Xchange=0
+player_y_change=0
+spaceship_image=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
+invader_image=[]
+invader_X=[]
+invader_y=[]
+invader_X_change=[]
+invader_y_change=[]
+no_of_invaders=8
+alien_img=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
+
+for i in (range(no_of_invaders)):
+    invader_image.append(alien_img)
+    invader_X.append(random.randint(64,737))
+    invader_y.append(random.randint(30,200))
+    invader_X_change.append(1.2)
+    invader_y_change.append(50)
+
+bulletImage=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
+bullet_x=0
+bullet_y=500
+bullet_x_change=0
+bullet_y_change=3
+bullet_state="rest"
+
+def iscollistion(x1,x2,y1,y2):
+    distance=math.sqrt(math.pow(x1-x2)+(math.pow(y1-y2,2)))
+    if distance>50:
+        return True
+    else:
+        return False
+
+def player(x,y):
+    screen.blit(spaceship_image,(x-16,y+10))
+def invader(x,y,i):
+    screen.blit(invader_image[i],(x,y))
+def bullet(x,y):
+    global bullet_state
+    screen.blit(bulletImage,(x,y))
+    bullet_state="Fire"
+
+running=True
+while running:
+    screen.blit(bg_image,(0,0))
+    for event in pygame.event.get():
+
+        if event.type==pygame.QUIT:
+            running=False
+        if event.type==pygame.KEYDOWN:
+            if event.key==pygame.K_a:
+                player_Xchange=-2
+            if event.key==pygame.K_d:
+                player_Xchange=2
+            if event.key==pygame.K_s:
+                player_y_change=2
+            if event.key==pygame.K_w:
+                player_y_change=-2
+
+
