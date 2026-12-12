@@ -118,6 +118,15 @@ while running:
         invader_X_change[i]*=-1
         invader(invader_X,invader_y,i)
 
+    if player_X<=16:
+        player_X=16
+    elif player_X>=750:
+        player_X=750
+
+    player(player_X,player_y)
+    show_score(score_X,score_Y)
+    pygame.display.update()
+
 
     
 
