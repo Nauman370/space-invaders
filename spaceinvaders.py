@@ -55,7 +55,7 @@ invader_X=[]
 invader_y=[]
 invader_X_change=[]
 invader_y_change=[]
-no_of_invaders=32
+no_of_invaders=24
 alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alien.png").convert_alpha()
 alien_img=pygame.transform.scale(alien_img,(72,72))
 clock_font=pygame.font.Font(None,48)
@@ -94,9 +94,9 @@ running=True
 while running:
     time=pygame.time.get_ticks()
     current_time=abs(last_time-time)
-    if current_time>=5000:
+    if current_time>=1:
         for i in range(no_of_invaders):
-            invader_X_change[i]=8
+            invader_X_change[i]=34
 
     screen.blit(bg_image,(0,0))
     for event in pygame.event.get():
@@ -112,8 +112,6 @@ while running:
                 pygame.display.toggle_fullscreen()
             if event.key==pygame.K_d:
                 player_Xchange=5
-            if event.key==pygame.K_g:
-                f_screen=False
             if event.key==pygame.K_SPACE:
                 if bullet_state=="rest":
                     bullet_x=player_X
@@ -163,6 +161,8 @@ while running:
         player_X=16
     elif player_X>=750:
         player_X=750
+    if player_y>=600:
+        player_y=30
     if is_game_over is True:
         game_over()
     player(player_X,player_y)
