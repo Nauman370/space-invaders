@@ -41,13 +41,13 @@ for i in (range(no_of_invaders)):
     invader_X.append(random.randint(64,737))
     invader_y.append(random.randint(30,200))
     invader_X_change.append(1.2)
-    invader_y_change.append(50)
+    invader_y_change.append(25)
 
 bulletImage=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
 bullet_x=0
 bullet_y=500
 bullet_x_change=0
-bullet_y_change=3
+bullet_y_change=5
 bullet_state="rest"
 
 def iscollistion(x1,x2,y1,y2):
@@ -82,5 +82,21 @@ while running:
                 player_y_change=2
             if event.key==pygame.K_w:
                 player_y_change=-2
+            if bullet_state=="rest":
+                bullet_x=player_X
+                bullet(bullet_x,bullet_y)
+    player_X+=player_Xchange
+    for i in range(no_of_invaders):
+        invader_X[i]+=invader_X_change[i]
+    if bullet<=0:
+        bullet_y=player_y
+        bullet_state="rest"
+    if bullet_state=="fire":
+        bullet(bullet_x,bullet_y)
+        bullet_y-=bullet_y_change
+
+
+
+    
 
 
