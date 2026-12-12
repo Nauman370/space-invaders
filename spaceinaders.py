@@ -5,29 +5,30 @@ import math
 pygame.init()
 screen_width=800
 screen_height=600
-screen=pygame.display.set_mode((screen_width,screen_height),pygame.FULLSCREEN)
+screen=pygame.display.set_mode((screen_width,screen_height))
 is_game_over=False
 
 last_time=pygame.time.get_ticks()
 
-
+exit_X=585
+exit_Y=5
 pygame.display.set_caption("Space Invaders")
 bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
 bg_image=pygame.transform.scale(bg_image,(screen_width,screen_height))
+font=pygame.font.Font("freesansbold.ttf",25)
 score_val=0
 score_X=5
 score_Y=5
-font=pygame.font.Font("freesansbold.ttf",25)
-
 font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",100)
-
 def show_score(x,y):
     user_score=font.render("Score="+str(score_val),True,(0,0,255))
     screen.blit(user_score,(x,y))
 def game_over():
     game_ended=font_game_over.render("Game Over",True,(255,0,0))
     screen.blit(game_ended,(100,100))
-
+def show_exit(x,y):
+    exit=font.render("Press ESC to exit",True,(0,255,0))
+    screen.blit(exit,(x,y))
 player_X=370
 player_y=500
 player_Xchange=0
@@ -98,8 +99,12 @@ while running:
                 player_Xchange=-1
             if event.key==pygame.K_ESCAPE:
                 running=False
+            if event.key==pygame.K_f:
+                pygame.display.toggle_fullscreen()
             if event.key==pygame.K_d:
                 player_Xchange=1
+            if event.key==pygame.K_g:
+                f_screen=False
             if event.key==pygame.K_SPACE:
                 if bullet_state=="rest":
                     bullet_x=player_X
@@ -114,7 +119,6 @@ while running:
     player_X+=player_Xchange
     for i in range(no_of_invaders):
         invader_X[i]+=invader_X_change[i]
-    
     if bullet_y<=0:
         bullet_y=player_y
         bullet_state="rest"
@@ -154,6 +158,7 @@ while running:
         game_over()
     player(player_X,player_y)
     show_score(score_X,score_Y)
+    show_exit(exit_X,exit_Y)
     pygame.display.update()
     clock.tick(60)
     
