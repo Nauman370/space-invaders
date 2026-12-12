@@ -12,15 +12,15 @@ bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jp
 score_val=0
 score_X=5
 score_Y=5
-pygame.font.Font("freesansbold.ttf",25)
+font=pygame.font.Font("freesansbold.ttf",25)
 
-game_over_font=pygame.font.Font("freesansbold.ttf",100)
+font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",100)
 
 def show_score(x,y):
-    user_score=("Score="+str(score_val),True,(0,0,255))
+    user_score=font.render("Score="+str(score_val),True,(0,0,255))
     screen.blit(user_score,(x,y))
 def game_over():
-    game_ended=("Game Over"+str(game_over_font),True,(255,0,0))
+    game_ended=font.render("Game Over"+str(font_game_over),True,(255,0,0))
     screen.blit(game_ended,(100,100))
 
 player_X=370
@@ -64,7 +64,7 @@ def invader(x,y,i):
 def bullet(x,y):
     global bullet_state
     screen.blit(bulletImage,(x,y))
-    bullet_state="Fire"
+    bullet_state="fire"
 
 running=True
 while running:
@@ -116,7 +116,7 @@ while running:
         invader_X[i]=random.randint(64,736)
         invader_y[i]=random.randint(30,200)
         invader_X_change[i]*=-1
-        invader(invader_X,invader_y,i)
+    invader(invader_X[i],invader_y[i],i)
 
     if player_X<=16:
         player_X=16
