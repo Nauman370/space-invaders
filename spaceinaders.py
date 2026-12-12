@@ -8,7 +8,7 @@ screen_height=600
 screen=pygame.display.set_mode((screen_width,screen_height))
 
 pygame.display.set_caption("Space Invaders")
-bg_image=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders").convert()
+bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\").convert()
 score_val=0
 score_X=5
 score_Y=5
@@ -27,14 +27,14 @@ player_X=370
 player_y=540
 player_Xchange=0
 player_y_change=0
-spaceship_image=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
+spaceship_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders").convert()
 invader_image=[]
 invader_X=[]
 invader_y=[]
 invader_X_change=[]
 invader_y_change=[]
 no_of_invaders=8
-alien_img=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
+alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders").convert()
 
 for i in (range(no_of_invaders)):
     invader_image.append(alien_img)
@@ -43,7 +43,7 @@ for i in (range(no_of_invaders)):
     invader_X_change.append(1.2)
     invader_y_change.append(25)
 
-bulletImage=pygame.image.load("C:\Users\Dell\Documents\GitHub\space-invaders")
+bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders").convert()
 bullet_x=0
 bullet_y=500
 bullet_x_change=0
