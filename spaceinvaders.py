@@ -10,7 +10,7 @@ is_game_over=False
 
 last_time=pygame.time.get_ticks()
 time_pos_x=585
-time_pos_y=585
+time_pos_y=560
 exit_X=585
 exit_Y=5
 pygame.display.set_caption("Space Invaders")
@@ -30,7 +30,12 @@ def game_over():
 def show_exit(x,y):
     exit=font.render("Press ESC to exit",True,(0,255,0))
     screen.blit(exit,(x,y))
-def show_time
+def show_time(x,y):
+        time=pygame.time.get_ticks()
+        current_time=abs(last_time-time)
+        elasped_time=current_time/1000
+        time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
+        screen.blit(time_text,(x,y))
 player_X=370
 player_y=500
 player_Xchange=0
@@ -81,9 +86,6 @@ running=True
 while running:
     time=pygame.time.get_ticks()
     current_time=abs(last_time-time)
-    elasped_time=current_time/1000
-    time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
-    screen.blit(time_text,(585,585))
     if 1000<=current_time<=2000:
         for i in range(no_of_invaders):
             invader_X_change[i]=5.2
@@ -164,5 +166,7 @@ while running:
     player(player_X,player_y)
     show_score(score_X,score_Y)
     show_exit(exit_X,exit_Y)
+    show_time(time_pos_x,time_pos_y)
     pygame.display.update()
+
     clock.tick(75)
