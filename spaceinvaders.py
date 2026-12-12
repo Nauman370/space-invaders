@@ -7,7 +7,8 @@ screen_width=800
 screen_height=600
 screen=pygame.display.set_mode((screen_width,screen_height))
 is_game_over=False
-
+controls_pos_x=400
+controls_pos_y=200
 last_time=pygame.time.get_ticks()
 time_pos_x=585
 time_pos_y=560
@@ -20,6 +21,7 @@ font=pygame.font.Font("freesansbold.ttf",25)
 score_val=0
 score_X=5
 score_Y=5
+box_color=(0,175,245)
 font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",100)
 def show_score(x,y):
     user_score=font.render("Score="+str(score_val),True,(0,0,255))
@@ -36,6 +38,10 @@ def show_time(x,y):
         elasped_time=current_time/1000
         time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
         screen.blit(time_text,(x,y))
+def show_controls(x,y):
+    box=pygame.draw.rect(screen,box_color,pygame.Rect(400,200,100,100))
+    screen.blit(box,(x,y))
+
 player_X=370
 player_y=500
 player_Xchange=0
@@ -47,7 +53,7 @@ invader_X=[]
 invader_y=[]
 invader_X_change=[]
 invader_y_change=[]
-no_of_invaders=8
+no_of_invaders=12
 alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alien.png").convert_alpha()
 alien_img=pygame.transform.scale(alien_img,(72,72))
 clock_font=pygame.font.Font(None,48)
@@ -62,8 +68,8 @@ bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bu
 bulletImage=pygame.transform.scale(bulletImage,(50,50))
 bullet_x=0
 bullet_y=500
-bullet_x_change=0
-bullet_y_change=5
+bullet_x_change=7
+bullet_y_change=7
 bullet_state="rest"
 
 def iscollision(x1,x2,y1,y2):
@@ -103,13 +109,13 @@ while running:
             running=False
         if event.type==pygame.KEYDOWN:
             if event.key==pygame.K_a:
-                player_Xchange=-1
+                player_Xchange=-5
             if event.key==pygame.K_ESCAPE:
                 running=False
             if event.key==pygame.K_f:
                 pygame.display.toggle_fullscreen()
             if event.key==pygame.K_d:
-                player_Xchange=1
+                player_Xchange=5
             if event.key==pygame.K_g:
                 f_screen=False
             if event.key==pygame.K_SPACE:
@@ -166,6 +172,7 @@ while running:
     player(player_X,player_y)
     show_score(score_X,score_Y)
     show_exit(exit_X,exit_Y)
+    show_controls(controls_pos_x,controls_pos_y)
     show_time(time_pos_x,time_pos_y)
     pygame.display.update()
 
