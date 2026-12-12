@@ -9,7 +9,8 @@ screen=pygame.display.set_mode((screen_width,screen_height))
 is_game_over=False
 
 last_time=pygame.time.get_ticks()
-
+time_pos_x=585
+time_pos_y=585
 exit_X=585
 exit_Y=5
 pygame.display.set_caption("Space Invaders")
@@ -29,6 +30,7 @@ def game_over():
 def show_exit(x,y):
     exit=font.render("Press ESC to exit",True,(0,255,0))
     screen.blit(exit,(x,y))
+def show_time
 player_X=370
 player_y=500
 player_Xchange=0
