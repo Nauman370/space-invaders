@@ -39,7 +39,7 @@ def show_time(x,y):
         time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
         screen.blit(time_text,(x,y))
 def show_controls(x,y):
-    box=pygame.draw.rect(screen,box_color,pygame.Rect(400,200,100,100))
+    box=pygame.draw.rect(screen,box_color,pygame.Rect(controls_pos_x,controls_pos_y,100,100))
     screen.blit(box,(x,y))
 
 player_X=370
