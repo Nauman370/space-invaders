@@ -5,8 +5,11 @@ import math
 pygame.init()
 screen_width=800
 screen_height=600
-screen=pygame.display.set_mode((screen_width,screen_height))
+screen=pygame.display.set_mode((screen_width,screen_height),pygame.FULLSCREEN)
 is_game_over=False
+
+last_time=pygame.time.get_ticks()
+
 
 pygame.display.set_caption("Space Invaders")
 bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
@@ -38,17 +41,17 @@ invader_X_change=[]
 invader_y_change=[]
 no_of_invaders=8
 alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alien.png").convert_alpha()
-alien_img=pygame.transform.scale(alien_img,(128,128))
+alien_img=pygame.transform.scale(alien_img,(72,72))
 
 for i in (range(no_of_invaders)):
     invader_image.append(alien_img)
     invader_X.append(random.randint(64,200))
     invader_y.append(random.randint(30,200))
-    invader_X_change.append(0.2)
+    invader_X_change.append(3)
     invader_y_change.append(20)
 
 bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bullet.png").convert_alpha()
-bulletImage=pygame.transform.scale(bulletImage,(64,64))
+bulletImage=pygame.transform.scale(bulletImage,(50,50))
 bullet_x=0
 bullet_y=500
 bullet_x_change=0
@@ -70,8 +73,21 @@ def bullet(x,y):
     global bullet_state
     screen.blit(bulletImage,(x,y))
     bullet_state="fire"
+clock=pygame.time.Clock()
 running=True
 while running:
+    time=pygame.time.get_ticks()
+    current_time=abs(last_time-time) 
+    if 1000<=current_time<=2000:
+        for i in range(no_of_invaders):
+            invader_X_change[i]=5.2
+    elif 2000<=current_time<=4000:
+        for i in range(no_of_invaders):
+            invader_X_change[i]=6.4
+    elif current_time>=5000:
+        for i in range(no_of_invaders):
+            invader_X_change[i]=8
+
     screen.blit(bg_image,(0,0))
     for event in pygame.event.get():
 
@@ -80,6 +96,8 @@ while running:
         if event.type==pygame.KEYDOWN:
             if event.key==pygame.K_a:
                 player_Xchange=-1
+            if event.key==pygame.K_ESCAPE:
+                running=False
             if event.key==pygame.K_d:
                 player_Xchange=1
             if event.key==pygame.K_SPACE:
@@ -87,6 +105,7 @@ while running:
                     bullet_x=player_X
                     bullet_y=player_y
                     bullet(bullet_x,bullet_y)
+            
         elif event.type==pygame.KEYUP:
             if event.key==pygame.K_a:
                 player_Xchange=0
@@ -136,8 +155,7 @@ while running:
     player(player_X,player_y)
     show_score(score_X,score_Y)
     pygame.display.update()
-
-
+    clock.tick(60)
     
 
 
