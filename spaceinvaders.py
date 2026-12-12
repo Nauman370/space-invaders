@@ -7,8 +7,8 @@ screen_width=800
 screen_height=600
 screen=pygame.display.set_mode((screen_width,screen_height))
 is_game_over=False
-controls_pos_x=400
-controls_pos_y=200
+controls_pos_x=91
+controls_pos_y=5
 last_time=pygame.time.get_ticks()
 time_pos_x=585
 time_pos_y=560
@@ -17,11 +17,11 @@ exit_Y=5
 pygame.display.set_caption("Space Invaders")
 bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
 bg_image=pygame.transform.scale(bg_image,(screen_width,screen_height))
-font=pygame.font.Font("freesansbold.ttf",25)
+font=pygame.font.Font("freesansbold.ttf",20)
 score_val=0
 score_X=5
 score_Y=5
-box_color=(0,175,245)
+box_color=(26, 44, 68)
 font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",100)
 def show_score(x,y):
     user_score=font.render("Score="+str(score_val),True,(0,0,255))
@@ -30,7 +30,7 @@ def game_over():
     game_ended=font_game_over.render("Game Over",True,(255,0,0))
     screen.blit(game_ended,(100,100))
 def show_exit(x,y):
-    exit=font.render("Press ESC to exit",True,(0,255,0))
+    exit=font.render("Press ESC to close",True,(0,255,0))
     screen.blit(exit,(x,y))
 def show_time(x,y):
         time=pygame.time.get_ticks()
@@ -39,8 +39,10 @@ def show_time(x,y):
         time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
         screen.blit(time_text,(x,y))
 def show_controls(x,y):
-    box=pygame.draw.rect(screen,box_color,pygame.Rect(controls_pos_x,controls_pos_y,100,100))
-    screen.blit(box,(x,y))
+    box=pygame.draw.rect(screen,box_color,pygame.Rect(controls_pos_x,controls_pos_y,460,40))
+    box_text=font.render('A to move left, D to right. F to toggle fullscreen',True,(255,255,255))
+    text_box=box_text.get_rect(center=box.center)
+    screen.blit(box_text,text_box)
 
 player_X=370
 player_y=500
@@ -53,7 +55,7 @@ invader_X=[]
 invader_y=[]
 invader_X_change=[]
 invader_y_change=[]
-no_of_invaders=12
+no_of_invaders=32
 alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alien.png").convert_alpha()
 alien_img=pygame.transform.scale(alien_img,(72,72))
 clock_font=pygame.font.Font(None,48)
@@ -92,13 +94,7 @@ running=True
 while running:
     time=pygame.time.get_ticks()
     current_time=abs(last_time-time)
-    if 1000<=current_time<=2000:
-        for i in range(no_of_invaders):
-            invader_X_change[i]=5.2
-    elif 2000<=current_time<=4000:
-        for i in range(no_of_invaders):
-            invader_X_change[i]=6.4
-    elif current_time>=5000:
+    if current_time>=5000:
         for i in range(no_of_invaders):
             invader_X_change[i]=8
 
