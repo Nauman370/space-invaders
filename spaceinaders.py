@@ -50,7 +50,7 @@ bullet_x_change=0
 bullet_y_change=5
 bullet_state="rest"
 
-def iscollistion(x1,x2,y1,y2):
+def iscollision(x1,x2,y1,y2):
     distance=math.sqrt(math.pow(x1-x2)+(math.pow(y1-y2,2)))
     if distance>50:
         return True
@@ -94,7 +94,29 @@ while running:
     if bullet_state=="fire":
         bullet(bullet_x,bullet_y)
         bullet_y-=bullet_y_change
+    for i in range(no_of_invaders):
+        if invader_y>=500:
+            if abs(player_X-invader_X)>=40:
+                for j in range(no_of_invaders):
+                    invader_y[j]=2000
+                game_over()
+                break
+    if invader_X[i]>=0:
+        invader_y[i]=50
+        invader_X[i]=735
+    if invader_X[i]>=735:
+        invader_y[i]=50
+        invader_X[i]=0
 
+    collision=iscollision(bullet_x,invader_X,bullet_y,invader_y)
+    if collision is True:
+        score_val+=1
+        bullet_y=player_y
+        bullet_state="rest"
+        invader_X[i]=random.randint(64,736)
+        invader_y[i]=random.randint(30,200)
+        invader_X_change[i]*=-1
+        invader(invader_X,invader_y,i)
 
 
     
