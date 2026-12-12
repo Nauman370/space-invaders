@@ -9,12 +9,9 @@ screen=pygame.display.set_mode((screen_width,screen_height))
 is_game_over=False
 
 last_time=pygame.time.get_ticks()
-
 exit_X=585
 exit_Y=5
 pygame.display.set_caption("Space Invaders")
-bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
-bg_image=pygame.transform.scale(bg_image,(screen_width,screen_height))
 font=pygame.font.Font("freesansbold.ttf",25)
 score_val=0
 score_X=5
@@ -43,7 +40,7 @@ invader_y_change=[]
 no_of_invaders=8
 alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alien.png").convert_alpha()
 alien_img=pygame.transform.scale(alien_img,(72,72))
-
+clock_font=pygame.font.Font(None,48)
 for i in (range(no_of_invaders)):
     invader_image.append(alien_img)
     invader_X.append(random.randint(64,200))
@@ -65,7 +62,6 @@ def iscollision(x1,x2,y1,y2):
         return True
     else:
         return False
-
 def player(x,y):
     screen.blit(spaceship_image,(x-16,y+10))
 def invader(x,y,i):
@@ -78,7 +74,7 @@ clock=pygame.time.Clock()
 running=True
 while running:
     time=pygame.time.get_ticks()
-    current_time=abs(last_time-time) 
+    current_time=abs(last_time-time)
     if 1000<=current_time<=2000:
         for i in range(no_of_invaders):
             invader_X_change[i]=5.2
@@ -103,8 +99,6 @@ while running:
                 pygame.display.toggle_fullscreen()
             if event.key==pygame.K_d:
                 player_Xchange=1
-            if event.key==pygame.K_g:
-                f_screen=False
             if event.key==pygame.K_SPACE:
                 if bullet_state=="rest":
                     bullet_x=player_X
@@ -156,11 +150,13 @@ while running:
         player_X=750
     if is_game_over is True:
         game_over()
+    bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
+    bg_image=pygame.transform.scale(bg_image,(screen_width,screen_height))
     player(player_X,player_y)
     show_score(score_X,score_Y)
     show_exit(exit_X,exit_Y)
     pygame.display.update()
-    clock.tick(60)
+    clock.tick(75)
     
 
 
