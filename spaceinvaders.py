@@ -89,6 +89,7 @@ def bullet(x,y):
     global bullet_state
     screen.blit(bulletImage,(x,y))
     bullet_state="fire"
+def enemybullet(x,y):
 clock=pygame.time.Clock()
 running=True
 while running:
