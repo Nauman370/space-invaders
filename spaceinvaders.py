@@ -1,6 +1,12 @@
 import pygame
 import random
 import math
+import os
+import sys
+
+def resource_path(name):
+    base=getattr(sys,"_MEIPASS",os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base,"assets",name)
 
 pygame.init()
 screen_width=800
@@ -17,7 +23,7 @@ time_pos_y=560
 exit_X=585
 exit_Y=5
 pygame.display.set_caption("Space Invaders")
-bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
+bg_image=pygame.image.load(resource_path("bg.jpg")).convert()
 bg_image=pygame.transform.scale(bg_image,(screen_width,screen_height))
 font=pygame.font.Font("freesansbold.ttf",10)
 score_val=0
@@ -54,14 +60,14 @@ def show_controls(x,y):
     text_box=box_text.get_rect(center=box.center)
     screen.blit(box_text,text_box)
 def show_final_score():
-    final_time=font.render("Your score is:{score_val}",True,(255,255,255))
+    final_time=font.render(f"Your score is:{score_val}",True,(255,255,255))
     screen.blit(final_time,(200,500))
 
 player_X=370
 player_y=500
 player_Xchange=0
 player_y_change=0
-spaceship_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\ss.png").convert_alpha()
+spaceship_image=pygame.image.load(resource_path("ss.png")).convert_alpha()
 spaceship_image=pygame.transform.scale(spaceship_image,(128,128))
 invader_image=[]
 invader_X=[]
@@ -69,7 +75,7 @@ invader_y=[]
 invader_X_change=[]
 invader_y_change=[]
 no_of_invaders=16
-alien_img=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alien.png").convert_alpha()
+alien_img=pygame.image.load(resource_path("alien.png")).convert_alpha()
 alien_img=pygame.transform.scale(alien_img,(72,72))
 clock_font=pygame.font.Font(None,48)
 for i in (range(no_of_invaders)):
@@ -78,11 +84,11 @@ for i in (range(no_of_invaders)):
     invader_y.append(random.randint(30,200))
     invader_X_change.append(random.randint(3,7))
     invader_y_change.append(25)
-explosion=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\explosion.png").convert_alpha()
+explosion=pygame.image.load(resource_path("explosion.png")).convert_alpha()
 explosion=pygame.transform.scale(explosion,(50,50))
-bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bullet.png").convert_alpha()
+bulletImage=pygame.image.load(resource_path("bullet.png")).convert_alpha()
 bulletImage=pygame.transform.scale(bulletImage,(50,50))
-enemy_bullet_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alienbullet.png").convert_alpha()
+enemy_bullet_image=pygame.image.load(resource_path("alienbullet.png")).convert_alpha()
 enemy_bullet_image=pygame.transform.scale(enemy_bullet_image,(50,50))
 enemy_bullet_x=0
 enemy_bullet_y=200
