@@ -1,0 +1,8 @@
+*.toc
+*.pyc
+build/SpaceInvaders/warn-SpaceInvaders.txt
+build/SpaceInvaders/xref-SpaceInvaders.html
+SpaceInvaders.spec
+build/SpaceInvaders/SpaceInvaders.pkg
+build/SpaceInvaders/PYZ-00.pyz
+build/SpaceInvaders/base_library.zip
