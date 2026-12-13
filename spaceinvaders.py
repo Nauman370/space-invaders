@@ -87,7 +87,12 @@ def iscollision(x1,x2,y1,y2):
         return True
     else:
         return False
-
+def iscollision_enemy(x1,x2,y1,y2):
+    distance1=math.sqrt(math.pow(x1-x2,2)+(math.pow(y1-y2,2)))
+    if distance1<=55:
+        return True
+    else:
+        return False
 def player(x,y):
     screen.blit(spaceship_image,(x-16,y+10))
 def invader(x,y,i):
@@ -147,7 +152,6 @@ while running:
         bullet(bullet_x,bullet_y)
         bullet_y-=bullet_y_change
     if enemy_bullet_y>=600:
-        enemy_bullet_y=invader_y
         enemy_bullet_state="rest"
     if enemy_bullet_state=="fire":
         enemybullet(enemy_bullet_x,enemy_bullet_y)
@@ -167,7 +171,11 @@ while running:
         if invader_X[i]>735:
             invader_y[i]+=invader_y_change[i]
             invader_X[i]=0
-
+        enemy_collision=iscollision_enemy(enemy_bullet_x,player_X,enemy_bullet_y,player_y)
+        if enemy_bullet_state is "fire":
+            enemy_collision=iscollision_enemy(enemy_bullet_x,player_X,enemy_bullet_y,player_y)
+            if enemy_collision is True:
+                is_game_over=True
         collision=iscollision(bullet_x,invader_X[i],bullet_y,invader_y[i])
         if collision is True:
             score_val+=1
