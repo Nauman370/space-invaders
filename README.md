@@ -1,3 +1,5 @@
+<img width="791" height="598" alt="Screenshot 2026-12-14 000023" src="https://github.com/user-attachments/assets/bcc15fc3-d19b-4873-9b25-d142fd0b8f78" />
+<img width="792" height="592" alt="Screenshot 2026-12-14 000036" src="https://github.com/user-attachments/assets/063636a8-2394-4c23-a84e-bfa21c05ef6a" />
 Space Invaders
 
 A 2D arcade shooter built with Python and Pygame. Move your ship along the bottom of the screen, shoot the descending aliens, and dodge their return fire. One hit from an alien bullet, or an alien reaching your ship, ends the run.
