@@ -68,6 +68,13 @@ for i in (range(no_of_invaders)):
 
 bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bullet.png").convert_alpha()
 bulletImage=pygame.transform.scale(bulletImage,(50,50))
+enemy_bullet=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alienbullet.png").convert_alpha()
+enemy_bullet=pygame.transform.scale(enemy_bullet,(50,50))
+enemy_bullet_x=0
+enemy_bullet_y=200
+enemy_bullet_x_change=7
+enemy_bullet_y_change=7
+enemy_bullet_state="rest"
 bullet_x=0
 bullet_y=500
 bullet_x_change=7
@@ -90,6 +97,10 @@ def bullet(x,y):
     screen.blit(bulletImage,(x,y))
     bullet_state="fire"
 def enemybullet(x,y):
+    global enemy_bullet_state
+    screen.blit(enemy_bullet,(x,y))
+    enemy_bullet_state="fire"
+
 clock=pygame.time.Clock()
 running=True
 while running:
@@ -135,6 +146,12 @@ while running:
     if bullet_state=="fire":
         bullet(bullet_x,bullet_y)
         bullet_y-=bullet_y_change
+    if enemy_bullet<=500:
+        enemy_bullet_y=invader_y
+        enemy_bullet_state="rest"
+    if enemy_bullet_state=="fire":
+        enemy_bullet(enemy_bullet_x,enemy_bullet_y)
+        enemy_bullet_y+=enemy_bullet_y_change
     for i in range(no_of_invaders):
         if invader_y[i]>=450:
             if abs(player_X-invader_X[i])<=80:
