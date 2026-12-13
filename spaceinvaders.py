@@ -160,6 +160,7 @@ while running:
                 game_over_1()
                 is_game_over=True
                 break
+    
         if invader_X[i]<0:
             invader_y[i]+=invader_y_change[i]
             invader_X[i]=735
@@ -176,7 +177,11 @@ while running:
             invader_y[i]=random.randint(30,200)
             invader_X_change[i]*=-1
         invader(invader_X[i],invader_y[i],i)
-
+    if enemy_bullet_state=="rest"and is_game_over is False:
+        shooter=random.randint(0,no_of_invaders-1)
+        enemy_bullet_x=invader_X[shooter]
+        enemy_bullet_y=invader_y[shooter]
+        enemybullet(enemy_bullet_x,enemy_bullet_y)
     if player_X<=16:
         player_X=16
     elif player_X>=750:
