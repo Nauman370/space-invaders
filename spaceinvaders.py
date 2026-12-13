@@ -22,12 +22,12 @@ score_val=0
 score_X=5
 score_Y=5
 box_color=(26, 44, 68)
-font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",100)
+font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",45)
 def show_score(x,y):
     user_score=font.render("Score="+str(score_val),True,(0,0,255))
     screen.blit(user_score,(x,y))
-def game_over():
-    game_ended=font_game_over.render("Game Over",True,(255,0,0))
+def game_over_1():
+    game_ended=font_game_over.render("Game Over, Alien got too close",True,(255,0,0))
     screen.blit(game_ended,(100,100))
 def show_exit(x,y):
     exit=font.render("Press ESC to close",True,(0,255,0))
@@ -68,8 +68,8 @@ for i in (range(no_of_invaders)):
 
 bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bullet.png").convert_alpha()
 bulletImage=pygame.transform.scale(bulletImage,(50,50))
-enemy_bullet=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alienbullet.png").convert_alpha()
-enemy_bullet=pygame.transform.scale(enemy_bullet,(50,50))
+enemy_bullet_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alienbullet.png").convert_alpha()
+enemy_bullet_image=pygame.transform.scale(enemy_bullet_image,(50,50))
 enemy_bullet_x=0
 enemy_bullet_y=200
 enemy_bullet_x_change=7
@@ -83,7 +83,7 @@ bullet_state="rest"
 
 def iscollision(x1,x2,y1,y2):
     distance=math.sqrt(math.pow(x1-x2,2)+(math.pow(y1-y2,2)))
-    if distance<=50:
+    if distance<=25:
         return True
     else:
         return False
@@ -98,7 +98,7 @@ def bullet(x,y):
     bullet_state="fire"
 def enemybullet(x,y):
     global enemy_bullet_state
-    screen.blit(enemy_bullet,(x,y))
+    screen.blit(enemy_bullet_image,(x,y))
     enemy_bullet_state="fire"
 
 clock=pygame.time.Clock()
@@ -135,7 +135,7 @@ while running:
                 player_Xchange=0
             if event.key==pygame.K_RIGHT:
                 player_Xchange=0
-            if event.key==pygame.K_RIGHT:
+            if event.key==pygame.K_LEFT:
                 player_Xchange=0
     player_X+=player_Xchange
     for i in range(no_of_invaders):
@@ -146,18 +146,18 @@ while running:
     if bullet_state=="fire":
         bullet(bullet_x,bullet_y)
         bullet_y-=bullet_y_change
-    if enemy_bullet<=500:
+    if enemy_bullet_y>=600:
         enemy_bullet_y=invader_y
         enemy_bullet_state="rest"
     if enemy_bullet_state=="fire":
-        enemy_bullet(enemy_bullet_x,enemy_bullet_y)
+        enemybullet(enemy_bullet_x,enemy_bullet_y)
         enemy_bullet_y+=enemy_bullet_y_change
     for i in range(no_of_invaders):
         if invader_y[i]>=450:
             if abs(player_X-invader_X[i])<=80:
                 for j in range(no_of_invaders):
                     invader_y[j]=2000
-                game_over()
+                game_over_1()
                 is_game_over=True
                 break
         if invader_X[i]<0:
@@ -182,7 +182,7 @@ while running:
     elif player_X>=750:
         player_X=750
     if is_game_over is True:
-        game_over()
+        game_over_1()
     player(player_X,player_y)
     show_score(score_X,score_Y)
     show_exit(exit_X,exit_Y)
