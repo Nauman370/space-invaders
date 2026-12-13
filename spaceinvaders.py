@@ -17,7 +17,7 @@ exit_Y=5
 pygame.display.set_caption("Space Invaders")
 bg_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bg.jpg").convert()
 bg_image=pygame.transform.scale(bg_image,(screen_width,screen_height))
-font=pygame.font.Font("freesansbold.ttf",20)
+font=pygame.font.Font("freesansbold.ttf",14)
 score_val=0
 score_X=5
 score_Y=5
@@ -39,8 +39,8 @@ def show_time(x,y):
         time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
         screen.blit(time_text,(x,y))
 def show_controls(x,y):
-    box=pygame.draw.rect(screen,box_color,pygame.Rect(controls_pos_x,controls_pos_y,460,40))
-    box_text=font.render('A to move left, D to right. F to toggle fullscreen',True,(255,255,255))
+    box=pygame.draw.rect(screen,box_color,pygame.Rect(controls_pos_x,controls_pos_y,430,40))
+    box_text=font.render('A to move left, D to right, Space to shoot F to toggle fullscreen',True,(255,255,255))
     text_box=box_text.get_rect(center=box.center)
     screen.blit(box_text,text_box)
 
@@ -92,12 +92,6 @@ def bullet(x,y):
 clock=pygame.time.Clock()
 running=True
 while running:
-    time=pygame.time.get_ticks()
-    current_time=abs(last_time-time)
-    if current_time>=1:
-        for i in range(no_of_invaders):
-            invader_X_change[i]=34
-
     screen.blit(bg_image,(0,0))
     for event in pygame.event.get():
 
@@ -112,6 +106,10 @@ while running:
                 pygame.display.toggle_fullscreen()
             if event.key==pygame.K_d:
                 player_Xchange=5
+            if event.key==pygame.K_RIGHT:
+                player_Xchange=5
+            if event.key==pygame.K_LEFT:
+                player_Xchange=-5
             if event.key==pygame.K_SPACE:
                 if bullet_state=="rest":
                     bullet_x=player_X
@@ -122,6 +120,10 @@ while running:
             if event.key==pygame.K_a:
                 player_Xchange=0
             if event.key==pygame.K_d:
+                player_Xchange=0
+            if event.key==pygame.K_RIGHT:
+                player_Xchange=0
+            if event.key==pygame.K_RIGHT:
                 player_Xchange=0
     player_X+=player_Xchange
     for i in range(no_of_invaders):
@@ -161,8 +163,6 @@ while running:
         player_X=16
     elif player_X>=750:
         player_X=750
-    if player_y>=600:
-        player_y=30
     if is_game_over is True:
         game_over()
     player(player_X,player_y)
