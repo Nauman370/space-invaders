@@ -11,6 +11,7 @@ is_game_over1=False
 controls_pos_x=91
 controls_pos_y=5
 last_time=pygame.time.get_ticks()
+end_time=0
 time_pos_x=585
 time_pos_y=560
 exit_X=585
@@ -22,6 +23,9 @@ font=pygame.font.Font("freesansbold.ttf",10)
 score_val=0
 score_X=5
 score_Y=5
+final_scoreX=200
+final_scoreY=200
+
 box_color=(26, 44, 68)
 font_game_over1=game_over_font=pygame.font.Font("freesansbold.ttf",45)
 font_game_over=game_over_font=pygame.font.Font("freesansbold.ttf",45)
@@ -31,16 +35,17 @@ def show_score(x,y):
 def game_over_1():
     game_ended=font_game_over.render("Game Over, Alien got too close",True,(255,0,0))
     screen.blit(game_ended,(100,100))
+    show_final_score()
 def game_over_2():
     game_ended1=font_game_over1.render("Game Over, You've been shot",True,(255,0,0))
     screen.blit(game_ended1,(100,100))
+    show_final_score()
 def show_exit(x,y):
     exit=font.render("Press ESC to close",True,(0,255,0))
     screen.blit(exit,(x,y))
 def show_time(x,y):
-        time=pygame.time.get_ticks()
-        current_time=abs(last_time-time)
-        elasped_time=current_time/1000
+        now=end_time if end_time else pygame.time.get_ticks()
+        elasped_time=(now-last_time)/1000
         time_text=font.render(f"Time:{elasped_time}",True,(255,255,255))
         screen.blit(time_text,(x,y))
 def show_controls(x,y):
@@ -48,6 +53,10 @@ def show_controls(x,y):
     box_text=font.render('A to move left, D to right, Space to shoot F to toggle fullscreen,to replay rerun the game',True,(255,255,255))
     text_box=box_text.get_rect(center=box.center)
     screen.blit(box_text,text_box)
+def show_final_score():
+    final_time=font.render("Your score is:{score_val}",True,(255,255,255))
+    screen.blit(final_time,(200,500))
+
 player_X=370
 player_y=500
 player_Xchange=0
@@ -89,10 +98,14 @@ explosion_x=player_X
 explosion_y=player_y
 explosion_state=False
 explosion_start=0
+explosion_duration=400
 def show_explosion():
     global explosion_state
     if explosion_state==True:
+        explosion_time=(pygame.time.get_ticks()-explosion_start)
         screen.blit(explosion,(explosion_x,explosion_y))
+        if explosion_time>explosion_duration:
+            explosion_state=False
 def iscollision(x1,x2,y1,y2):
     distance=math.sqrt(math.pow(x1-x2,2)+(math.pow(y1-y2,2)))
     if distance<=40:
@@ -139,7 +152,8 @@ while running:
             if event.key==pygame.K_LEFT:
                 player_Xchange=-5
             if event.key==pygame.K_SPACE:
-                if bullet_state=="rest":
+
+                if bullet_state=="rest" and  not (is_game_over or is_game_over1):
                     bullet_x=player_X
                     bullet_y=player_y
                     bullet(bullet_x,bullet_y)
@@ -152,67 +166,76 @@ while running:
                 player_Xchange=0
             if event.key==pygame.K_LEFT:
                 player_Xchange=0
-    player_X+=player_Xchange
-    for i in range(no_of_invaders):
-        invader_X[i]+=invader_X_change[i]
-    if bullet_y<=0:
-        bullet_y=player_y
-        bullet_state="rest"
-    if bullet_state=="fire":
-        bullet(bullet_x,bullet_y)
-        bullet_y-=bullet_y_change
-    if enemy_bullet_y>=600:
-        enemy_bullet_state="rest"
-    if enemy_bullet_state=="fire":
-        enemybullet(enemy_bullet_x,enemy_bullet_y)
-        enemy_bullet_y+=enemy_bullet_y_change
-    for i in range(no_of_invaders):
-        if invader_y[i]>=500:
-            if abs(player_X-invader_X[i])<=80:
-                for j in range(no_of_invaders):
-                    invader_y[j]=2000
-                game_over_1()
-                is_game_over=True
-                break
-    
-        if invader_X[i]<0:
-            invader_y[i]+=invader_y_change[i]
-            invader_X[i]=735
-        if invader_X[i]>735:
-            invader_y[i]+=invader_y_change[i]
-            invader_X[i]=0
-        enemy_collision=iscollision_enemy(enemy_bullet_x,player_X,enemy_bullet_y,player_y)
-        if enemy_bullet_state is "fire":
-            enemy_collision=iscollision_enemy(enemy_bullet_x,player_X,enemy_bullet_y,player_y)
-            if enemy_collision is True:
-                is_game_over1=True
-        collision=iscollision(bullet_x,invader_X[i],bullet_y,invader_y[i])
-        if collision is True and bullet_state =="fire":
-            score_val+=1
+    dead=is_game_over or is_game_over1
+    if dead and end_time==0:
+        end_time=pygame.time.get_ticks()
+
+    if not dead:
+        player_X+=player_Xchange
+        for i in range(no_of_invaders):
+            invader_X[i]+=invader_X_change[i]
+        if bullet_y<=0:
             bullet_y=player_y
             bullet_state="rest"
-            invader_X[i]=random.randint(64,736)
-            invader_y[i]=random.randint(30,200)
-            invader_X_change[i]*=-1
+        if bullet_state=="fire":
+            bullet(bullet_x,bullet_y)
+            bullet_y-=bullet_y_change
+        if enemy_bullet_y>=600:
+            enemy_bullet_state="rest"
+        if enemy_bullet_state=="fire":
+            enemybullet(enemy_bullet_x,enemy_bullet_y)
+            enemy_bullet_y+=enemy_bullet_y_change
+        for i in range(no_of_invaders):
+            if invader_y[i]>=500:
+                if abs(player_X-invader_X[i])<=80:
+                    for j in range(no_of_invaders):
+                        invader_y[j]=2000
+                    is_game_over=True
+                    break
+            if invader_X[i]<0:
+                invader_y[i]+=invader_y_change[i]
+                invader_X[i]=735
+            if invader_X[i]>735:
+                invader_y[i]+=invader_y_change[i]
+                invader_X[i]=0
+            if enemy_bullet_state=="fire":
+                enemy_collision=iscollision_enemy(enemy_bullet_x+25,player_X+48,enemy_bullet_y+25,player_y+74)
+                if enemy_collision and not is_game_over1:
+                    explosion_x=player_X+48-25
+                    explosion_y=player_y+74-25
+                    explosion_start=pygame.time.get_ticks()
+                    explosion_state=True
+                    is_game_over1=True
+            collision=iscollision(bullet_x+25,invader_X[i]+36,bullet_y+25,invader_y[i]+36)
+            if collision and bullet_state=="fire":
+                score_val+=1
+                bullet_y=player_y
+                bullet_state="rest"
+                invader_X[i]=random.randint(64,736)
+                invader_y[i]=random.randint(30,200)
+                invader_X_change[i]*=-1
+        if enemy_bullet_state=="rest":
+            shooter=random.randint(0,no_of_invaders-1)
+            enemy_bullet_x=invader_X[shooter]
+            enemy_bullet_y=invader_y[shooter]
+            enemybullet(enemy_bullet_x,enemy_bullet_y)
+        if player_X<=16:
+            player_X=16
+        elif player_X>=750:
+            player_X=750
+
+    for i in range(no_of_invaders):
         invader(invader_X[i],invader_y[i],i)
-    if enemy_bullet_state=="rest"and is_game_over is False:
-        shooter=random.randint(0,no_of_invaders-1)
-        enemy_bullet_x=invader_X[shooter]
-        enemy_bullet_y=invader_y[shooter]
-        enemybullet(enemy_bullet_x,enemy_bullet_y)
-    if player_X<=16:
-        player_X=16
-    elif player_X>=750:
-        player_X=750
-    if is_game_over is True:
+    if is_game_over:
         game_over_1()
-    if is_game_over1 is True:
+    if is_game_over1:
         game_over_2()
-    player(player_X,player_y)
+    if not is_game_over1:
+        player(player_X,player_y)
     show_score(score_X,score_Y)
     show_exit(exit_X,exit_Y)
     show_controls(controls_pos_x,controls_pos_y)
     show_time(time_pos_x,time_pos_y)
+    show_explosion()
     pygame.display.update()
-
     clock.tick(75)
