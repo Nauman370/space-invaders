@@ -48,7 +48,6 @@ def show_controls(x,y):
     box_text=font.render('A to move left, D to right, Space to shoot F to toggle fullscreen,to replay rerun the game',True,(255,255,255))
     text_box=box_text.get_rect(center=box.center)
     screen.blit(box_text,text_box)
-
 player_X=370
 player_y=500
 player_Xchange=0
@@ -71,6 +70,7 @@ for i in (range(no_of_invaders)):
     invader_X_change.append(random.randint(3,7))
     invader_y_change.append(25)
 explosion=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\explosion.png").convert_alpha()
+explosion=pygame.transform.scale(explosion,(50,50))
 bulletImage=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\bullet.png").convert_alpha()
 bulletImage=pygame.transform.scale(bulletImage,(50,50))
 enemy_bullet_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\space-invaders\alienbullet.png").convert_alpha()
@@ -85,7 +85,14 @@ bullet_y=500
 bullet_x_change=7
 bullet_y_change=7
 bullet_state="rest"
-
+explosion_x=player_X
+explosion_y=player_y
+explosion_state=False
+explosion_start=0
+def show_explosion():
+    global explosion_state
+    if explosion_state==True:
+        screen.blit(explosion,(explosion_x,explosion_y))
 def iscollision(x1,x2,y1,y2):
     distance=math.sqrt(math.pow(x1-x2,2)+(math.pow(y1-y2,2)))
     if distance<=40:
